@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Services | WorkConnect{% endblock %}
+
+{% block content %}
+
+<section class="container my-5">
+
+    <div class="text-center mb-5">
+        <span class="section-label">OUR SERVICES</span>
+        <h1>Find the Right Professional</h1>
+        <p>Reliable professionals for your everyday needs.</p>
+    </div>
+
+    <div class="row g-4">
+
+        {% for service in services %}
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4>{{ service.name }}</h4>
+                <p>{{ service.description }}</p>
+                <a href="#" class="btn btn-outline-warning">
+                    Explore Service →
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>Services will be available soon.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
